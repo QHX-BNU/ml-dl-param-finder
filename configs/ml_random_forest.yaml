@@ -1,0 +1,26 @@
+# Configuration for RandomForestClassifier hyperparameter search
+
+data:
+  path: data/sample_classification.csv
+  target: target
+
+task:
+  type: classification
+  metric: accuracy
+
+model:
+  family: ml
+  name: random_forest
+
+search:
+  algorithm: optuna
+  n_trials: 20
+
+split:
+  train_size: 0.7
+  val_size: 0.15
+  test_size: 0.15
+
+runtime:
+  seed: 42
+  output_dir: outputs
